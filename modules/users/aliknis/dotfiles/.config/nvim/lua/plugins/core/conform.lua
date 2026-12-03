@@ -7,7 +7,8 @@ return {
 	---@module "conform"
 	---@type conform.setupOpts
 	opts = {
-		format_on_save = { timeout_ms = 500 },
+		-- format_on_save = { timeout_ms = 5000 },
+		format_on_save = {},
 		formatters = {
 			-- php_cs_fixer = { args = { "fix", "--rules=@PSR12", "--using-cache=no", "$FILENAME" } },
 		},
@@ -31,6 +32,8 @@ return {
 
 			terraform = { "tofu_fmt" },
 			xml = { "xmllint" },
+			xsd = { "xmllint" },
+			kotlin = { "ktlint" },
 		},
 	},
 	keys = {

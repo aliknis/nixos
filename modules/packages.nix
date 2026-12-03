@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.packages = { pkgs, lib, ... }: {
+  flake.nixosModules.packages = { pkgs, inputs, ... }: {
     programs.localsend.enable = true; # Local Send
 
     fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ]; # Font
@@ -12,38 +12,46 @@
     programs.direnv.nix-direnv.enable = true;
     # silent = true; # optional: stop direnv from printing its "loading..." diff on every cd
 
-    environment.systemPackages = with pkgs; [
-      kitty
-      mpv
-      imv
-      zathura
+    environment.systemPackages =
+      with pkgs;
+      [
+        kitty
+        mpv
+        imv
+        zathura
 
-      yazi
+        yazi
 
-      # CLI tools
-      aria2
-      wl-clipboard
-      zoxide
-      eza
-      bat
-      fzf
-      tldr
-      curl
-      wget
-      yt-dlp
-      ffmpeg
+        # CLI tools
+        aria2
+        wl-clipboard
+        zoxide
+        eza
+        bat
+        fzf
+        tldr
+        curl
+        wget
+        ffmpeg
 
-      keepassxc
+        keepassxc
 
-      qutebrowser
+        qutebrowser
 
-      opentofu
-      # opencode
+        opentofu
+        # opencode
 
-      libreoffice
+        libreoffice
 
-      # University
-      camunda-modeler
-    ];
+        # University
+        camunda-modeler
+
+        wf-recorder
+
+      ]
+      ++ [
+        inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.yt-dlp
+        inputs.metrolist.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
   };
 }

@@ -28,10 +28,18 @@
       # gradle
       # maven
 
+      # [Kotlin]
+      kotlin # Kotlin Development Kit
+      kotlin-language-server # LSP
+      ktlint # formatter for conform
+      jdk # KLS needs a JDK on PATH (jdk21 if you want to pin it)
+      # kotlin                 # only if you want kotlinc on PATH
+
       # [Python/Jupyter]
       (python3.withPackages (ps: [
         ps.debugpy # Python Debugger
         ps.pytest # Python Tester
+        # ps.euporie
       ])) # Python interpreter
       pyright # Python LSP
       black # Python formatter

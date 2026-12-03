@@ -162,9 +162,15 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 -------------------------
 
 hl.bind(mainMod .. " + m", fn.cycle_layout)
-hl.bind( mainMod .. " + o", fn.layout_bind({ monocle = hl.dsp.layout("cycleprev"), master = hl.dsp.layout("swapwithmaster master") }))
+hl.bind(
+	mainMod .. " + o",
+	fn.layout_bind({ monocle = hl.dsp.layout("cycleprev"), master = hl.dsp.layout("swapwithmaster master") })
+)
 hl.bind(mainMod .. " + r", fn.layout_bind({ monocle = hl.dsp.layout("cyclenext"), master = hl.dsp.layout("rollnext") }))
-hl.bind( mainMod .. " + SHIFT + r", fn.layout_bind({ monocle = hl.dsp.layout("cycleprev"), master = hl.dsp.layout("rollprev") }))
+hl.bind(
+	mainMod .. " + SHIFT + r",
+	fn.layout_bind({ monocle = hl.dsp.layout("cycleprev"), master = hl.dsp.layout("rollprev") })
+)
 hl.bind(mainMod .. " + SHIFT + u", hl.dsp.window.swap({ direction = "u" }))
 hl.bind(mainMod .. " + SHIFT + e", hl.dsp.window.swap({ direction = "d" }))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.layout("addmaster"))

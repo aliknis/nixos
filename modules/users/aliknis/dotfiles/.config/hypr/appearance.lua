@@ -128,7 +128,6 @@ hl.config({
 
 hl.config({
 	misc = {
-		on_focus_under_fullscreen = -1, -- inherit fullscreen on focus switch
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
 	},
 })

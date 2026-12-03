@@ -46,6 +46,7 @@ return {
 				-- "dartls", -- Dart for flutter (will be set up by flutter-tools plugin)
 				"tofu_ls", -- Terraform/HCL
 				"lemminx",
+				"kotlin-language-server", -- Kotlin
 			})
 
 			---@type vim.lsp.Config

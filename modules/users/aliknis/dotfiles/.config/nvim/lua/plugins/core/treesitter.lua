@@ -24,6 +24,8 @@ return {
 				"hyprlang",
 				"dart",
 				"terraform",
+				"xml",
+				"kotlin",
 			})
 		end,
 	},

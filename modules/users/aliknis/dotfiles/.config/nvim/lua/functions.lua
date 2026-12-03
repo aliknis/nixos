@@ -5,20 +5,6 @@ function RunCode()
 	local file = vim.fn.expand("%:t") -- Just the filename
 	local outfile = vim.fn.expand("%:t:r") -- Filename without extension
 	local dir = vim.fn.expand("%:p:h") -- Directory of current file
-	local filepath = vim.fn.expand("%:p")
-
-	-- Check if file has a package declaration
-	local has_package = false
-	local f = io.open(filepath, "r")
-	if f then
-		for line in f:lines() do
-			if line:match("^package%s+") then
-				has_package = true
-				break
-			end
-		end
-		f:close()
-	end
 
 	if filetype == "" then
 		-- Try to determine by extension
@@ -33,7 +19,7 @@ function RunCode()
 		rust = string.format('cd "%s" && rustc "%s" -o "%s" && "./%s"', dir, file, outfile, outfile),
 
 		go = string.format('cd "%s" && go run "%s"', dir, file),
-		java = string.format('cd "%s" && javac "%s" && java "%s"', dir, file, outfile),
+		java = string.format('cd "%s" && java "%s"', dir, file),
 		-- dart = string.format('cd "%s" && flutter run', dir),
 		dart = string.format('cd "%s" && dart run %s', dir, file),
 
@@ -57,18 +43,31 @@ function RunCode()
 		yacc = string.format('cd "%s" && bison -d %s', dir, file),
 		nix = string.format("sudo nixos-rebuild switch --flake ~/nixos#asus"),
 		terraform = string.format("cd %s && tofu validate", dir),
+
+		kotlin = string.format(
+			'cd "%s" && kotlinc "%s" -include-runtime -d "/tmp/%s.jar" && java -jar "/tmp/%s.jar"',
+			dir,
+			file,
+			outfile,
+			outfile
+		),
 	}
 
-	if has_package then
-		-- Has package, so assume standard directory structure
-		commands["java"] = string.format(
-			'cd "%s/.." && javac "%s/%s" && java "%s/%s"',
-			dir,
-			vim.fn.expand("%:p:h:t"),
-			file,
-			vim.fn.expand("%:p:h:t"),
-			outfile
-		)
+	if filetype == "kotlin" and extension == "kts" then
+		commands.kotlin = string.format('cd "%s" && kotlinc -script "%s"', dir, file)
+	end
+
+	local gradlew = vim.fs.find("gradlew", { upward = true, path = dir })[1]
+	if gradlew then
+		local root = vim.fs.dirname(gradlew)
+		local is_android = vim.fs.find("AndroidManifest.xml", { upward = true, path = dir })[1] ~= nil
+
+		if filetype == "kotlin" and not is_android then
+			commands.kotlin = string.format('cd "%s" && ./gradlew run', root)
+		else
+			commands.android = string.format('cd "%s" && runapp', root)
+			filetype = "android"
+		end
 	end
 
 	local cmd = commands[filetype]
